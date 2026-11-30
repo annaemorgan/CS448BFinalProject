@@ -101,11 +101,174 @@
         column-count: 1;
       }
     }
-      </style>
+          body.page-loading {
+      overflow: hidden;
+    }
+
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      box-sizing: border-box;
+      background: #fff;
+      color: #444;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    #page-loader[hidden] {
+      display: none;
+    }
+
+    #page-loader .loader-content {
+      width: min(100%, 480px);
+    }
+
+    #page-loader h1 {
+      margin: 20px 0 12px;
+      font-size: 30px;
+    }
+
+    #loader-status {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    #loader-spinner {
+      width: 42px;
+      height: 42px;
+      margin: auto;
+      border: 4px solid #e6e6e6;
+      border-top-color: #4e79a7;
+      border-right-color: #e15759;
+      border-radius: 50%;
+      animation: page-loader-spin 0.9s linear infinite;
+    }
+
+    #loader-spinner[hidden] {
+      display: none;
+    }
+
+    #loader-retry {
+      margin-top: 20px;
+      padding: 10px 18px;
+      border: 2px solid #aaa;
+      border-radius: 5px;
+      background: white;
+      color: #444;
+      font: bold 16px Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    @keyframes page-loader-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #loader-spinner { animation: none; }
+    }
+
+  </style>
 </head>
 
-<body>
-    <main>
+<body class="page-loading">
+  <div id="page-loader" role="status" aria-live="polite" aria-atomic="true">
+    <div class="loader-content">
+      <div id="loader-spinner" aria-hidden="true"></div>
+      <h1 id="loader-title">A Tale of Two Cities</h1>
+      <p id="loader-status">Loading maps and charts…</p>
+      <button id="loader-retry" type="button" hidden>Try Again</button>
+    </div>
+  </div>
+
+  <script>
+    // Keep the article mounted so charts can measure their real dimensions.
+    // The overlay covers it until each observed visualization is ready.
+    window.pageLoading = (() => {
+      const overlay = document.querySelector("#page-loader");
+      const status = document.querySelector("#loader-status");
+      const title = document.querySelector("#loader-title");
+      const spinner = document.querySelector("#loader-spinner");
+      const retry = document.querySelector("#loader-retry");
+      const states = new Map();
+      let completed = false;
+      let failed = false;
+
+      retry.addEventListener("click", () => window.location.reload());
+
+      function fail(error) {
+        if (completed || failed) return;
+        failed = true;
+        spinner.hidden = true;
+        title.textContent = "A visualization could not load";
+        status.textContent = String(error?.message ?? error);
+        retry.hidden = false;
+      }
+
+      function report() {
+        if (completed || failed || states.size === 0) return;
+        const ready = [...states.values()].filter(s => s.ready).length;
+        status.textContent = `Loading maps and charts: ${ready} of ${states.size} ready…`;
+        if (ready === states.size) {
+          completed = true;
+          overlay.hidden = true;
+          document.body.classList.remove("page-loading");
+          const article = document.querySelector("main");
+          article.inert = false;
+          article.removeAttribute("aria-busy");
+          window.dispatchEvent(new Event("resize"));
+        }
+      }
+
+      function expect(containers) {
+        for (const [name, container] of Object.entries(containers)) {
+          states.set(name, {ready: false, version: 0});
+          if (!container) fail(`Missing chart container for ${name}.`);
+        }
+        report();
+      }
+
+      function pending(name) {
+        const state = states.get(name);
+        if (!state || completed) return;
+        state.ready = false;
+        state.version++;
+        report();
+      }
+
+      async function rendered(name, container) {
+        const state = states.get(name);
+        if (!state || completed || failed) return;
+        const version = state.version;
+        try {
+          // Include any ordinary image elements inside a returned chart.
+          await Promise.all([...container.querySelectorAll("img")].map(img => {
+            img.loading = "eager";
+            return img.decode();
+          }));
+          if (document.fonts) await document.fonts.ready;
+          window.dispatchEvent(new Event("resize"));
+          // Give canvas charts time to perform their scheduled initial draw.
+          await new Promise(requestAnimationFrame);
+          await new Promise(requestAnimationFrame);
+          if (state.version !== version || completed || failed) return;
+          state.ready = true;
+          report();
+        } catch (error) {
+          if (state.version === version) fail(`${name}: ${error?.message ?? error}`);
+        }
+      }
+
+      return {expect, pending, rendered, fail};
+    })();
+  </script>
+
+    <main aria-busy="true" inert>
         <div id="la-map-container"></div>
         <div id="sf-map-container"></div>
   <section class="story-text two-columns">
@@ -305,12 +468,13 @@
     <div id="rhna-chart-container"></div>
     </main>
     <script type="module">
+  try {
 
-    import {Runtime} from
-      "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm";
 
-    import define from
-      "https://api.observablehq.com/d/faf88c3aacde9fbe.js?v=3";
+    const [{Runtime}, {default: define}] = await Promise.all([
+        import("https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm"),
+        import("https://api.observablehq.com/d/faf88c3aacde9fbe.js?v=3")
+      ]);
 
     const runtime = new Runtime();
     const containers = {
@@ -321,16 +485,25 @@
       rhnaProgressProgress: document.querySelector("#rhna-chart-container")
     };
 
+    window.pageLoading.expect(containers);
+
     const main = runtime.module(define, name => {
       const target = containers[name];
       if (!target) return;
 
       return {
-        pending() {},
+        pending() {
+          window.pageLoading.pending(name);
+        },
 
         fulfilled(element) {
-          target.replaceChildren(element);
-          window.dispatchEvent(new Event("resize"));
+          try {
+            target.replaceChildren(element);
+            window.dispatchEvent(new Event("resize"));
+            window.pageLoading.rendered(name, target);
+          } catch (error) {
+            window.pageLoading.fail(`${name}: ${error?.message ?? error}`);
+          }
         },
 
         rejected(error) {
@@ -338,6 +511,7 @@
           message.className = "error";
           message.textContent = String(error);
           target.replaceChildren(message);
+          window.pageLoading.fail(`${name}: ${error?.message ?? error}`);
         }
       };
     });
@@ -381,6 +555,17 @@
     main.redefine("rhna6Targets", ["d3"], d3 => {
         return d3.csv(csvRhna6Url, d3.autoType);
     });
-  </script>
+  
+    // Also detect names that are absent from the published notebook.
+    for (const name of Object.keys(containers)) {
+      main.value(name).catch(error => {
+        window.pageLoading.fail(`${name}: ${error?.message ?? error}`);
+      });
+    }
+
+  } catch (error) {
+    window.pageLoading.fail(error);
+  }
+</script>
 </body>
 </html>
