@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: white;
+      color: #222;
+    }
+
+    .story-text {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      line-height: 1.6;
+    }
+
+    #la-map-container, #sf-map-container, #adu-apps-chart-container {
+      width: 100%;
+      max-width: none;
+    }
+
+
+    #rhna-chart-container {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 40px 24px;
+    }
+
+    #rhna-chart-container > div {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    }
+
+    #la-map-container, #sf-map-container > div {
+      margin: 0;
+      padding: 0;
+    }
+
+    .error {
+      padding: 24px;
+      color: #b22222;
+      white-space: pre-wrap;
+    }
+
+    .story-text sup.citation {
+      font-size: 0.85em;
+      line-height: 0;
+      vertical-align: super;
+    }
+
+    .story-text sup.citation a {
+      color: #4e79a7;
+      text-decoration: none;
+    }
+
+    .story-text sup.citation a:hover,
+    .story-text sup.citation a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .story-text.two-columns {
+      max-width: 1300px;
+    }
+    .story-text.two-columns p {
+      column-count: 2;
+      column-gap: 40px;
+      text-align: left;
+      font-size: 22px;
+    }
+
+    @media (max-width: 700px) {
+      .story-text.two-columns p {
+        column-count: 1;
+      }
+    }
+
+    .story-text.two-columns .column-body {
+      column-count: 2;
+      column-gap: 40px;
+      font-size: 22px;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .story-text.two-columns .column-body p {
+      column-count: auto;
+      font-size: inherit;
+      margin: 0 0 1em;
+    }
+
+    @media (max-width: 700px) {
+      .story-text.two-columns .column-body {
+        column-count: 1;
+      }
+    }
+      </style>
+</head>
+
+<body>
+    <main>
+        <div id="la-map-container"></div>
+        <div id="sf-map-container"></div>
+  <section class="story-text two-columns">
+    <p>
+      Despite this more bleak picture of ADU development in San Francisco
+      today, at one point experts saw significant potential for ADUs to
+      transform San Francisco. In 2017, after the passage of key ADU
+      legislation, UC Berkeley’s Terner Center for Housing Innovation
+      released a report highlighting the upward trajectory in ADU
+      applications in San Francisco.<sup class="citation"><a
+        href="https://ternercenter.berkeley.edu/wp-content/uploads/pdfs/ADU_Update_Brief_December_2017_.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 8: Terner Center ADU report, December 2017"
+        title="Terner Center ADU report, December 2017"
+      >8</a></sup>
+      At the time, San Francisco was seeing a high proportion of new
+      ADU applications relative to its existing housing units.
+      The Terner Center also noted that San Francisco had one of the
+      most progressive ADU ordinances in the state, having legalized
+      ADUs citywide and in multifamily buildings in 2016.<sup class="citation"><a
+        href="https://ternercenter.berkeley.edu/wp-content/uploads/pdfs/ADU_Update_Brief_December_2017_.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 8: Terner Center ADU report, December 2017"
+        title="Terner Center ADU report, December 2017"
+      >8</a></sup>
+      However, this growth in new ADU applications did not hold over
+      the coming decade. Click the button in the graph below to see
+      how these initial trends changed following statewide reforms.
+        </p>
+    </section>
+
+    <div id="adu-apps-chart-container"></div>
+    <section class="story-text two-columns">
+  <div class="column-body">
+    <p>
+      Despite substantial initial enthusiasm for ADUs in San Francisco,
+      these units have been developed at a much lower rate compared to
+      Los Angeles. A variety of factors in the city have
+      contributed to this trend.
+    </p>
+
+    <p>
+      One intuitive factor is the density of San Francisco, which is more
+      than twice as densely populated as Los Angeles.<sup class="citation"><a
+        href="https://www.sfchronicle.com/sf/article/San-Francisco-may-be-small-but-it-s-among-16650575.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 9: San Francisco population density"
+      >9</a></sup>
+      With more compact lots, backyard ADU developments are often less
+      feasible in San Francisco. However, San Francisco combats this
+      at a local level by having a much more generous policy around ADUs
+      in multifamily buildings. Buildings with 2–4 units are allowed one
+      ADU and one detached ADU, while buildings with five or more units
+      are allowed unlimited ADUs. San Francisco’s Planning Department
+      has pointed out that most of the city’s existing housing stock
+      has room for an additional unit. The department has specifically
+      identified ground floors and underbuilt lots as largely untapped
+      reserves for potential ADU growth.<sup class="citation"><a
+        href="https://default.sfplanning.org/plans-and-programs/planning-for-the-city/family-friendly-city/Housing_for_Families_with_Children_Report-011717.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 10: Housing for Families with Children report"
+      >10</a>, <a
+        href="https://default.sfplanning.org/publications_reports/ADU_Handbook.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 11: San Francisco ADU Handbook"
+      >11</a></sup>
+      While the density of the city does restrict space for detached
+      units, there is ample room in the city for more ADU
+      development than the city has seen to date.
+    </p>
+
+    <p>
+      Another contributing factor is San Francisco’s high construction
+      costs and slower timelines. While typical build costs in Los Angeles
+      range from $220,000 to $400,000, typical San Francisco builds are
+      $300,000 to $550,000.<sup class="citation"><a
+        href="https://www.aduzoning.org/adu-cost/california/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 12: California ADU construction costs"
+      >12</a></sup>
+      Not only is construction more expensive, but permitting and
+      construction take substantially longer, which can add financial
+      expenses. The impact of this financial burden is evident from the
+      fact that the majority of San Francisco’s ADUs are built in its
+      wealthiest neighborhoods.<sup class="citation"><a
+        href="https://www.sfchronicle.com/bayarea/article/San-Francisco-ADUs-are-being-built-mostly-in-the-16758730.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 13: San Francisco ADU development and permitting"
+      >13</a></sup>
+    </p>
+
+    <p>
+      Longer permitting and construction timelines are also reflective
+      of the more hostile regulatory environment in San Francisco.
+      A 2020 state law required cities to respond to ADU permit
+      applications within 60 days. However, a loophole in the law for
+      cities with prior ADU programs meant that San Francisco did not
+      have to follow this requirement for ADUs built in multifamily
+      buildings, the most feasible ADU type in San Francisco.<sup class="citation"><a
+        href="https://www.sfchronicle.com/bayarea/article/San-Francisco-ADUs-are-being-built-mostly-in-the-16758730.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 13: San Francisco ADU development and permitting"
+      >13</a></sup>
+      This carve-out has enabled the city to have substantially longer
+      application and permitting processes than Los Angeles. The average
+      time from an ADU application being submitted to the unit being
+      permitted from 2018 to 2026 in San Francisco was 905 days, more than
+      three times the average in Los Angeles for the same period.
+      This longer time reflects a convoluted review process that involves
+      coordination with many disconnected city departments.<sup class="citation"><a
+        href="https://www.sfchronicle.com/realestate/article/sf-permit-tracking-data-20349788.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 14: San Francisco permit tracking and delays"
+      >14</a></sup>
+      Navigating this long and complex regulatory environment, where
+      residents can even receive conflicting advice from different city
+      departments, can lead to costly redesigns and delays.<sup class="citation"><a
+        href="https://www.spur.org/news/2026-06-08/streamlining-san-franciscos-permitting-process-qa-annie-fryman"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 18: SPUR interview on streamlining San Francisco permitting"
+      >18</a></sup>
+      Additionally, residents often cite PG&amp;E, the city’s utility
+      provider, as a frequent source of unexpected charges and expensive
+      delays in the permitting and construction process.<sup class="citation"><a
+        href="https://www.sfchronicle.com/personal-finance/article/california-adu-pge-delays-20220394.php"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Source 15: PG&amp;E delays affecting ADU development"
+      >15</a></sup>
+      This opaque regulatory environment, along with the city’s appeal
+      process which allows residents to appeal any already granted ADU permit,
+      serves as a significant deterrent for new developers to take on
+      ADU development projects given the risk. See how application
+      processes and slower construction times contribute to the total
+      time it takes for a new ADU construction project to go from
+      application to entitlement, permitting, and completion in the
+      chart below.
+    </p>
+  </div>
+    </section>
+    <div id="housing-timeline-chart-container"></div>
+    <section class="story-text two-columns">
+      <div class="column-body">
+        <p>
+          Long and costly application and permitting processes in San
+          Francisco have created an environment unconducive to the same
+          growth in ADU development that has been seen in Los Angeles.
+          Recent reforms have attempted to improve the regulatory
+          environment in San Francisco to help spur more growth in
+          construction. In January 2026, state law aimed at
+          combating excessively long application processes at the local
+          level took effect.<sup class="citation"><a
+            href="https://baylegal.com/california-adu-permit-timelines-in-2026-sb-543-and-what-cities-must-now-do/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Source 16: California ADU permit timelines and SB 543"
+          >16</a></sup>
+          The San Francisco government has also announced plans to
+          consolidate planning-related departments and simplify
+          processes.<sup class="citation"><a
+            href="https://www.sf.gov/news-mayor-lurie-unveils-department-of-planning-and-building-to-build-housing-issue-permits-faster"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Source 17: San Francisco Department of Planning and Building"
+          >17</a></sup>
+          Whether these reforms can effectively bring back enthusiasm for
+          ADUs in a city that may already be disillusioned with permitting
+          processes is yet to be seen. Either way, this period of limited
+          ADU development will have a lasting impact on the city.
+        </p>
+
+        <p>
+          California sets a Regional Housing Needs Allocation (RHNA)
+          target number of housing units that each city must plan for to address shortages in
+          housing supply. The chart below shows the progress that Los
+          Angeles and San Francisco made from 2018 through 2025 toward
+          benchmarks derived from their fifth- and sixth-cycle
+          RHNA targets. In Los Angeles, ADUs make up a significant
+          proportion of the city’s progress toward its benchmark,
+          demonstrating the significant impact these reforms have had
+          on addressing the city’s housing needs. Meanwhile, San Francisco,
+          with a much smaller proportion of ADUs, continues to fall
+          further behind in housing growth.
+        </p>
+      </div>
+    </section>
+    <div id="rhna-chart-container"></div>
+    </main>
+    <script type="module">
+
+    import {Runtime} from
+      "https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm";
+
+    import define from
+      "https://api.observablehq.com/d/faf88c3aacde9fbe.js?v=3";
+
+    const runtime = new Runtime();
+    const containers = {
+      losAngelespermitMap: document.querySelector("#la-map-container"),
+      sanFranciscoPermitMap: document.querySelector("#sf-map-container"),
+      aduApplicationsChart: document.querySelector("#adu-apps-chart-container"),
+      housingTimelineChart: document.querySelector("#housing-timeline-chart-container"),
+      rhnaProgressProgress: document.querySelector("#rhna-chart-container")
+    };
+
+    const main = runtime.module(define, name => {
+      const target = containers[name];
+      if (!target) return;
+
+      return {
+        pending() {},
+
+        fulfilled(element) {
+          target.replaceChildren(element);
+          window.dispatchEvent(new Event("resize"));
+        },
+
+        rejected(error) {
+          const message = document.createElement("pre");
+          message.className = "error";
+          message.textContent = String(error);
+          target.replaceChildren(message);
+        }
+      };
+    });
+
+    const csvA2Url =
+      "https://static.observableusercontent.com/files/cd1c620989ce6855a542314ac760c09bb8c96be4c7cb0dc33e1b9b57b7df570f19298207716c89707bf4ee3853558062d6cd7accfa5621731ce4e0c9e47489b5";
+
+    const csvAppUrl = "https://static.observableusercontent.com/files/0d4de05391f5f1ca497a0f234cc20498bd5aa98ed15c5b887442fd80e173b1cd29f36dde5fe4599736b0d547d67c3416215c61dbae22aa6e09c64ab23ece0350"
+    
+    const csvRhna6Url = "https://static.observableusercontent.com/files/60504f2067064b9768da6b61911ddf1dd8528051b22057da3933b66cd5513c76373e6392c9bf95027041813b917f062d88ea314b3f3e8ad06aa8746df300b35d"
+    
+    const csvRhna5Url ="https://static.observableusercontent.com/files/a9f618b1725832e71dcdb08eec20eb14e41e42ef315a0d64be9ae880e12e429c3a7addd0e2689a5f00d861f657c559bb72f58f2b474ca3028eb244e2b15a18af"
+    
+    main.redefine("permitRows", ["d3"], d3 => {
+    return d3.csv(csvA2Url);
+    });
+
+    main.redefine("sfMapImage", ["d3"], d3 => {
+        const imageUrl = new URL(
+            "./san_francisco_zoomed_out.png",
+            window.location.href
+        );
+
+        return d3.image(imageUrl.href);
+    });
+
+    main.redefine("laMapImage", ["d3"], d3 => {
+        const imageUrl = new URL(
+            "./los_angeles.png",
+            window.location.href
+        );
+
+        return d3.image(imageUrl.href);
+    });
+    main.redefine("aduChartRows", ["d3"], d3 => {
+        return d3.csv(csvAppUrl, d3.autoType);
+    });
+    main.redefine("rhna5Targets", ["d3"], d3 => {
+        return d3.csv(csvRhna5Url, d3.autoType);
+    });
+    main.redefine("rhna6Targets", ["d3"], d3 => {
+        return d3.csv(csvRhna6Url, d3.autoType);
+    });
+  </script>
+</body>
+</html>

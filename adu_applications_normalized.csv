@@ -1,0 +1,23 @@
+city,year,adu_applications,adu_applications_per_10000_units,source,coverage,,,,,,
+Los Angeles,2015,90,0.6014221629,Terner 2017 table,full year,,,,,,
+Los Angeles,2016,80,0.5345974782,Terner 2017 table,full year,,,,,,
+Los Angeles,2017,1980,13.23128758,Terner 2017 table,partial year,,,,,,
+Los Angeles,2018,995,6.649056135,California HCD APR Table A,APR records,,,,,,
+Los Angeles,2019,5753,38.44424115,California HCD APR Table A,APR records,,,2020 Census size denominators,Population,Housing units,Source
+Los Angeles,2020,5255,35.11637185,California HCD APR Table A,APR records,,,Fixed base year: 2020. Population and total housing-unit counts are from 2020 Census / California DOF redistricting profiles. These fixed denominators make city comparisons consistent across the full application series.,,,
+Los Angeles,2021,6958,46.49661566,California HCD APR Table A,APR records,,,Long Beach,"466,742","179,530",https://scag.ca.gov/sites/default/files/2024-05/long-beach-atlas.pdf
+Los Angeles,2022,7327,48.96244653,California HCD APR Table A,APR records,,,Los Angeles,"3,898,747","1,496,453",https://dof.ca.gov/media/docs/forecasting/Demographics/2020-census-data/2020Census_PL942020_Profile_Calif_Los-Angeles.pdf
+Los Angeles,2023,6896,46.08230262,California HCD APR Table A,APR records,,,Oakland,"440,646","178,469",https://dof.ca.gov/media/docs/forecasting/Demographics/2020-census-data/2020Census_PL942020_Profile_Calif_Alameda.pdf
+Los Angeles,2024,6540,43.70334384,California HCD APR Table A,APR records,,,Sacramento,"524,943","202,231",https://dof.ca.gov/media/docs/forecasting/Demographics/2020-census-data/2020Census_PL942020_Profile_Calif_Sacramento.pdf
+Los Angeles,2025,7412,49.53045635,California HCD APR Table A,APR records,,,San Diego,"1,386,932","548,934",https://dof.ca.gov/media/docs/forecasting/Demographics/2020-census-data/2020Census_PL942020_Profile_Calif_San-Diego.pdf
+San Francisco,2015,41,1.008292592,Terner 2017 table,full year,,,San Francisco,"873,965","406,628",https://dof.ca.gov/media/docs/forecasting/Demographics/2020-census-data/2020Census_PL942020_Profile_Calif_San-Francisco.pdf
+San Francisco,2016,384,9.443520859,Terner 2017 table,full year,,,San Jose,"1,013,240","342,037",https://dof.ca.gov/media/docs/forecasting/Demographics/2020-census-data/2020Census_PL942020_Profile_Calif_Santa-Clara.pdf
+San Francisco,2017,593,14.58335383,Terner 2017 table,partial year,,,,,,
+San Francisco,2018,260,6.394050582,California HCD APR Table A,APR records,,,,,,
+San Francisco,2019,242,5.951385542,California HCD APR Table A,APR records,,,,,,
+San Francisco,2020,317,7.795823209,California HCD APR Table A,APR records,,,,,,
+San Francisco,2021,298,7.328565667,California HCD APR Table A,APR records,,,,,,
+San Francisco,2022,147,3.615097829,California HCD APR Table A,APR records,,,,,,
+San Francisco,2023,138,3.393765309,California HCD APR Table A,APR records,,,,,,
+San Francisco,2024,160,3.934800358,California HCD APR Table A,APR records,,,,,,
+San Francisco,2025,257,6.320273075,California HCD APR Table A,APR records,,,,,,
