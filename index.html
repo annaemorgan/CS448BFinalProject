@@ -44,6 +44,46 @@
       padding: 0;
     }
 
+    .permit-appeal-term {
+      position: relative;
+      color: #4e79a7;
+      cursor: help;
+    }
+
+    .permit-appeal-tooltip {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+
+      width: 360px;
+      max-width: 85vw;
+      box-sizing: border-box;
+      padding: 14px 18px;
+
+      background: white;
+      color: #333;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.15);
+
+      font: 20px/1.5 Arial, sans-serif;
+      text-align: left;
+      white-space: normal;
+
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    .permit-appeal-term:hover .permit-appeal-tooltip,
+    .permit-appeal-term:focus .permit-appeal-tooltip {
+      visibility: visible;
+      opacity: 1;
+    }
+
     .error {
       padding: 24px;
       color: #b22222;
@@ -184,10 +224,147 @@
       text-align: left;
     }
 
-  </style>
+  
+/* Three numbered pages comparing barriers to ADU development. */
+#adu-factors { width:100%; max-width:1500px; box-sizing:border-box; margin:0 auto; padding:64px 40px; color:#333; font-family:Arial,sans-serif; scroll-margin-top:20px; }
+#adu-factors .factors-intro { max-width:1100px; margin:0 auto 44px; font-size:22px; line-height:1.6; }
+#adu-factors .factor-panel[hidden] { display:none !important; }
+#adu-factors .factor-panel > h2 { margin:0 0 30px; font-size:34px; font-weight:700; text-align:center; }
+#adu-factors .factor-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:48px; align-items:start; }
+#adu-factors .factor-copy { font-size:22px; line-height:1.6; }
+#adu-factors .factor-copy p { margin:0 0 22px; }
+#adu-factors sup { font-size:.65em; line-height:0; vertical-align:super; }
+#adu-factors a { color:#4e79a7; text-decoration:none; }
+#adu-factors a:hover,#adu-factors a:focus-visible { text-decoration:underline; }
+#adu-factors figure { margin:0; min-width:0; }
+#adu-factors .factor-chart { padding:26px 20px; border:1px solid #e0e0e0; border-radius:8px; background:#fff; }
+#adu-factors .factor-chart h3 { margin:0 0 20px; font-size:24px; }
+#adu-factors svg { display:block; width:100%; height:auto; }
+#adu-factors figcaption { font-size:15px; line-height:1.5; color:#666; margin-top:20px; }
+#adu-factors .city-key { display:flex; flex-wrap:wrap; gap:16px 26px; font-size:18px; margin:0 0 18px; }
+#adu-factors .city-key span { display:inline-flex; align-items:center; gap:8px; }
+#adu-factors .city-key i { display:inline-block; width:15px; height:15px; border-radius:2px; }
+#adu-factors .factor-navigation { display:flex; justify-content:center; align-items:center; gap:22px; margin-top:40px; min-height:70px; }
+#adu-factors .factor-navigation button { width:46px; height:46px; border:2px solid #aaa; border-radius:50%; background:white; color:#666; cursor:pointer; font:bold 21px Arial,sans-serif; transition:transform .2s,background .2s,color .2s,border-color .2s; }
+#adu-factors .factor-navigation button[aria-selected="true"] { transform:scale(1.24); background:#4e79a7; border-color:#4e79a7; color:white; }
+#adu-factors button:focus-visible { outline:3px solid #4e79a7; outline-offset:5px; }
+#adu-factors #housing-timeline-chart-container { min-width:0; padding:0; margin:0; }
+/* Keep the existing Observable chart and its button inside page 3. */
+#adu-factors [id^="timeline-story-"] { display:block !important; padding:0 !important; width:100% !important; }
+#adu-factors .timeline-copy { display:none !important; }
+#adu-factors .timeline-sticky { position:static !important; height:auto !important; display:block !important; }
+#adu-factors .timeline-graphic { max-height:none !important; overflow:visible !important; }
+/* Narration now lives below this chart, in the numbered pages. */
+#adu-apps-chart-container [aria-label="ADU applications: a scrolling comparison"] { height:auto !important; }
+#adu-apps-chart-container [aria-label="ADU applications: a scrolling comparison"] > div { position:relative !important; height:auto !important; display:block !important; overflow:visible !important; }
+#adu-apps-chart-container [aria-label="ADU applications: a scrolling comparison"] > div > aside { display:none !important; }
+#adu-apps-chart-container [aria-label="ADU applications: a scrolling comparison"] > div > div:first-child { height:min(84vh,790px) !important; min-height:420px !important; }
+@media(max-width:900px) {
+  #adu-factors { padding:44px 24px; }
+  #adu-factors .factor-layout { grid-template-columns:1fr; gap:28px; }
+  #adu-factors .factor-panel > h2 { font-size:30px; }
+  #adu-factors .factor-copy,#adu-factors .factors-intro { font-size:20px; }
+}
+@media(prefers-reduced-motion:reduce) { #adu-factors .factor-navigation button { transition:none; } }
+
+
+/* Introduction is the initial slide; numbered pages appear on selection. */
+#adu-factors .factor-viewport { position:relative; overflow:hidden; width:100%; }
+#adu-factors .factors-intro { min-height:360px; display:flex; align-items:center; box-sizing:border-box; margin:0 auto; padding:40px 0; }
+#adu-factors .factors-intro[hidden] { display:none !important; }
+#adu-factors .factor-panel { box-sizing:border-box; width:100%; }
+#adu-factors .factor-navigation { margin-top:30px; }
+@media(max-width:650px) { #adu-factors .factors-intro { min-height:300px; padding:24px 0; } }
+
+
+/* Every selected factor page uses the tallest page's measured height. */
+#adu-factors .factor-panel {
+  height:var(--factor-page-height,auto);
+  display:flex; flex-direction:column; min-width:0;
+}
+#adu-factors .factor-panel > h2 { flex:0 0 auto; }
+#adu-factors .factor-layout {
+  flex:1 1 auto; min-height:0; align-items:stretch;
+  grid-template-columns:minmax(0,.44fr) minmax(0,.56fr);
+}
+#adu-factors .factor-copy {
+  font-size:22px; line-height:1.6; align-self:stretch;
+  display:flex; flex-direction:column; justify-content:space-between; min-width:0;
+}
+#adu-factors .factor-copy p { font-size:inherit; }
+#adu-factors .factor-copy p:last-child { margin-bottom:0; }
+#adu-factors .factor-chart {
+  box-sizing:border-box; display:flex; flex-direction:column; min-width:0; min-height:0;
+}
+#adu-factors .factor-chart > h3,#adu-factors .factor-chart > .city-key,
+#adu-factors .factor-chart > figcaption { flex:0 0 auto; }
+#adu-factors .factor-chart > svg { flex:1 1 0; height:100%; min-height:260px; }
+#adu-factors #housing-timeline-chart-container {
+  align-self:stretch; display:flex; flex-direction:column; justify-content:center;
+}
+#adu-factors #housing-timeline-chart-container > div,
+#adu-factors .timeline-graphic {
+  display:flex !important; flex-direction:column; width:100% !important;
+  max-width:none !important; margin:0 !important;
+}
+#adu-factors #housing-timeline-chart-container svg { min-height:260px; }
+/* Measure natural content before stretching it to the common page height. */
+#adu-factors .factor-panel[data-measuring] { height:auto !important; min-height:0 !important; }
+#adu-factors .factor-panel[data-measuring] .factor-layout { flex:0 0 auto; }
+#adu-factors .factor-panel[data-measuring] .factor-chart > svg { flex:none; height:auto; }
+@media(max-width:900px) {
+  #adu-factors .factor-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  #adu-factors .factor-copy { font-size:20px; }
+}
+
+
+/* Let each paragraph run down the page; use the remaining width for its chart. */
+#adu-factors .factor-layout {
+  grid-template-columns:minmax(0,1fr) minmax(0,var(--factor-copy-width,calc(44% - 21.12px)));
+}
+#adu-factors .factor-copy { min-height:0; justify-content:flex-start; }
+@media(max-width:900px) {
+  #adu-factors .factor-layout { grid-template-columns:minmax(0,1fr); }
+}
+
+
+
+.article-ending-held [data-rhna-interpretation] {
+  transform:translateY(0) !important; visibility:visible !important; pointer-events:auto !important;
+}
+/* One source preview works for both static text and Observable-rendered cards. */
+.citation-source-preview {
+  position:fixed; z-index:2147483646; width:420px; max-width:calc(100vw - 24px);
+  box-sizing:border-box; padding:16px 20px; background:#fff; color:#333;
+  border:1px solid #cbd4df; border-top:4px solid #4e79a7; border-radius:7px;
+  box-shadow:0 5px 24px #0002; font:18px/1.45 Arial,sans-serif;
+  text-align:left; white-space:normal; overflow-wrap:break-word; pointer-events:none;
+}
+.citation-source-preview[hidden] { display:none; }
+.citation-source-preview strong,.citation-source-preview span { display:block; }
+.citation-source-preview strong { font-size:20px; margin:4px 0 8px; }
+.citation-preview-label { font-size:13px; color:#4e79a7; font-weight:bold; text-transform:uppercase; letter-spacing:.05em; }
+.citation-preview-author { font-size:17px; }
+.citation-preview-date { font-size:15px; margin-top:4px; color:#666; }
+.works-cited { position:relative; z-index:10; min-height:100svh; box-sizing:border-box; background:#fff; border-top:1px solid #dce2e8; padding:72px 32px; }
+.works-cited-inner { max-width:1100px; margin:0 auto; }
+.works-cited h1 { font-size:42px; text-align:center; margin:0 0 48px; }
+.apa-references { list-style:none; padding:0; margin:0; }
+.apa-references li { display:grid; grid-template-columns:32px minmax(0,1fr); column-gap:18px; margin:0 0 26px; }
+.source-number { color:#4e79a7; font:bold 15px/1.6 Arial,sans-serif; padding-top:3px; }
+.apa-reference { font:20px/1.65 Arial,sans-serif; padding-left:2em; text-indent:-2em; overflow-wrap:anywhere; }
+.works-cited a { color:#4e79a7; }
+.back-to-top { display:table; margin:48px auto 0; padding:13px 22px; border:2px solid #4e79a7; border-radius:5px; text-decoration:none; font:bold 19px Arial,sans-serif; }
+.back-to-top:hover { background:#4e79a7; color:#fff; }
+.back-to-top:focus-visible { outline:3px solid #f28e2b; outline-offset:5px; }
+#article-top:focus { outline:none; }
+@media(max-width:650px) { .works-cited{padding:48px 20px}.works-cited h1{font-size:34px}.apa-reference{font-size:18px}.apa-references li{column-gap:8px;grid-template-columns:24px minmax(0,1fr)} }
+
+</style>
 </head>
 
 <body class="page-loading">
+  <div id="article-top" tabindex="-1"></div>
   <div id="page-loader" role="status" aria-live="polite" aria-atomic="true">
     <div class="loader-content">
       <div id="loader-spinner" aria-hidden="true"></div>
@@ -293,35 +470,100 @@
         href="https://ternercenter.berkeley.edu/wp-content/uploads/pdfs/ADU_Update_Brief_December_2017_.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Source 8: Terner Center ADU report, December 2017"
+        aria-label="Source 9: Terner Center ADU report, December 2017"
         title="Terner Center ADU report, December 2017"
-      >8</a></sup>
+      >9</a></sup>
       At the time, San Francisco was seeing a high proportion of new
       ADU applications relative to its existing housing units.
       The Terner Center also noted that San Francisco had one of the
-      most progressive ADU ordinances in the state, having legalized
-      ADUs citywide and in multifamily buildings in 2016.<sup class="citation"><a
+      most progressive ADU ordinances in the state prior to the state wide reforms.<sup class="citation"><a
         href="https://ternercenter.berkeley.edu/wp-content/uploads/pdfs/ADU_Update_Brief_December_2017_.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Source 8: Terner Center ADU report, December 2017"
+        aria-label="Source 9: Terner Center ADU report, December 2017"
         title="Terner Center ADU report, December 2017"
-      >8</a></sup>
+      >9</a></sup>
       However, this growth in new ADU applications did not hold over
-      the coming decade. Click the button in the graph below to see
+      the coming decade for San Francisco. Meanwhile, elsewhere in the state, like Los Angeles ADU development was beginning to take off.<br><br> Click the button in the graph below to see
       how these initial trends changed following statewide reforms.
         </p>
     </section>
 
     <div id="adu-apps-chart-container"></div>
-    <section class="story-text">
-  <div class="column-body">
+<section id="adu-factors" aria-label="Three factors affecting ADU development">
+  <div class="factor-viewport">
+  <p class="factors-intro">Following state reforms to reduce barriers to ADU development from 2016 to 2017, Los Angeles has seen continuous growth in ADU development. Despite initial enthusiasm in San Francisco, it has been unable to achieve the same growth as Los Angeles. A variety of factors have contributed to this slow down in development compared to Los Angeles. <br><br> Click through the numbers below to explore three key factors preventing San Francisco from achieving the same success.</p>
+  <section id="factor-page-1" class="factor-panel" role="tabpanel" aria-labelledby="factor-tab-1" tabindex="0" hidden>
+    <h2 tabindex="-1">Density</h2><div class="factor-layout"><figure class="factor-chart"><h3>Residents per square mile</h3><div class="city-key" aria-label="City colors"><span><i style="background:#4e79a7"></i>Los Angeles</span><span><i style="background:#e15759"></i>San Francisco</span></div><svg viewBox="0 0 620 320" role="img" aria-labelledby="density-title density-desc"><title id="density-title">Population density in 2020</title><desc id="density-desc">Los Angeles: 8,304.2 residents per square mile. San Francisco: 18,629.1 residents per square mile.</desc><line x1="30.0" x2="30.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="30.0" y="285" text-anchor="middle" font-size="17" fill="#666">0k</text><line x1="165.0" x2="165.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="165.0" y="285" text-anchor="middle" font-size="17" fill="#666">5k</text><line x1="300.0" x2="300.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="300.0" y="285" text-anchor="middle" font-size="17" fill="#666">10k</text><line x1="435.0" x2="435.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="435.0" y="285" text-anchor="middle" font-size="17" fill="#666">15k</text><line x1="570.0" x2="570.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="570.0" y="285" text-anchor="middle" font-size="17" fill="#666">20k</text><text x="30" y="50" font-size="19" fill="#444">Los Angeles</text><rect x="30" y="60" width="224.2134" height="45" fill="#4e79a7"/><text x="254.2134" y="130" text-anchor="end" font-size="21" font-weight="bold" fill="#4e79a7">8,304.2</text><text x="30" y="170" font-size="19" fill="#444">San Francisco</text><rect x="30" y="180" width="502.98569999999995" height="45" fill="#e15759"/><text x="532.9857" y="250" text-anchor="end" font-size="21" font-weight="bold" fill="#e15759">18,629.1</text></svg><figcaption>2020 Census population density. Sources: <a href="https://www.census.gov/quickfacts/fact/table/losangelescitycalifornia/POP060220" target="_blank" rel="noopener noreferrer">Los Angeles</a> and <a href="https://www.census.gov/quickfacts/fact/table/sanfranciscocitycalifornia/POP060220" target="_blank" rel="noopener noreferrer">San Francisco</a>.</figcaption></figure><div class="factor-copy">
+      <p>
 
-    <p>
+      One intuitive factor is the density of San Francisco, which is more
+
+      than twice as densely populated as Los Angeles.<sup class="citation"><a
+
+        href="https://www.sfchronicle.com/sf/article/San-Francisco-may-be-small-but-it-s-among-16650575.php"
+
+        target="_blank"
+
+        rel="noopener noreferrer"
+
+        aria-label="Source 9: San Francisco population density"
+
+      >9</a></sup>
+
+      With more compact lots, backyard ADU developments are often less
+
+      feasible in San Francisco. However, San Francisco combats this
+
+      at a local level by having a much more generous policy around ADUs
+
+      in multifamily buildings. San Francisco’s Planning Department
+
+      has pointed out that most of the city’s existing housing stock
+
+      has room for an additional unit. The department has specifically
+
+      identified ground floors and underbuilt lots as largely untapped
+
+      reserves for potential ADU growth.<sup class="citation"><a
+
+        href="https://default.sfplanning.org/plans-and-programs/planning-for-the-city/family-friendly-city/Housing_for_Families_with_Children_Report-011717.pdf"
+
+        target="_blank"
+
+        rel="noopener noreferrer"
+
+        aria-label="Source 10: Housing for Families with Children report"
+
+      >10</a>, <a
+
+        href="https://default.sfplanning.org/publications_reports/ADU_Handbook.pdf"
+
+        target="_blank"
+
+        rel="noopener noreferrer"
+
+        aria-label="Source 11: San Francisco ADU Handbook"
+
+      >11</a></sup>
+
+      While the density of the city does restrict space for detached
+
+      units, there is ample room in the city for more ADU
+
+      development than the city has seen to date.
+
+    </p></div></div>
+  </section>
+  <section id="factor-page-2" class="factor-panel" role="tabpanel" aria-labelledby="factor-tab-2" tabindex="0" hidden>
+    <h2 tabindex="-1">Construction Costs</h2><div class="factor-layout"><figure class="factor-chart"><h3>Typical ADU construction costs</h3><div class="city-key" aria-label="City colors"><span><i style="background:#4e79a7"></i>Los Angeles</span><span><i style="background:#e15759"></i>San Francisco</span></div><svg viewBox="0 0 620 320" role="img" aria-labelledby="cost-title cost-desc"><title id="cost-title">Typical ADU construction cost ranges</title><desc id="cost-desc">Los Angeles: $220,000 to $400,000. San Francisco: $300,000 to $550,000.</desc><line x1="30.0" x2="30.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="30.0" y="285" text-anchor="middle" font-size="17" fill="#666">$0k</text><line x1="120.0" x2="120.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="120.0" y="285" text-anchor="middle" font-size="17" fill="#666">$100k</text><line x1="210.0" x2="210.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="210.0" y="285" text-anchor="middle" font-size="17" fill="#666">$200k</text><line x1="300.0" x2="300.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="300.0" y="285" text-anchor="middle" font-size="17" fill="#666">$300k</text><line x1="390.0" x2="390.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="390.0" y="285" text-anchor="middle" font-size="17" fill="#666">$400k</text><line x1="480.0" x2="480.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="480.0" y="285" text-anchor="middle" font-size="17" fill="#666">$500k</text><line x1="570.0" x2="570.0" y1="35" y2="260" stroke="#e8e8e8"/><text x="570.0" y="285" text-anchor="middle" font-size="17" fill="#666">$600k</text><text x="30" y="58" font-size="19" fill="#444">Los Angeles</text><line x1="228.0" x2="390.0" y1="90" y2="90" stroke="#4e79a7" stroke-width="18" stroke-linecap="round"/><circle cx="228.0" cy="90" r="8" fill="#4e79a7"/><circle cx="390.0" cy="90" r="8" fill="#4e79a7"/><text x="309.0" y="130" text-anchor="middle" font-size="21" font-weight="bold" fill="#4e79a7">$220k–$400k</text><text x="30" y="178" font-size="19" fill="#444">San Francisco</text><line x1="300.0" x2="525.0" y1="210" y2="210" stroke="#e15759" stroke-width="18" stroke-linecap="round"/><circle cx="300.0" cy="210" r="8" fill="#e15759"/><circle cx="525.0" cy="210" r="8" fill="#e15759"/><text x="412.5" y="250" text-anchor="middle" font-size="21" font-weight="bold" fill="#e15759">$300k–$550k</text></svg><figcaption>Ranges from your cited cost source, rather than average costs. <a href="https://www.aduzoning.org/adu-cost/california/" target="_blank" rel="noopener noreferrer">Source: California ADU construction costs</a>.</figcaption></figure><div class="factor-copy"><p>Another contributing factor is San Francisco’s high construction costs. While typical build costs in Los Angeles range from $220,000 to $400,000, typical San Francisco builds are $300,000 to $550,000.<sup><a href="https://www.aduzoning.org/adu-cost/california/" target="_blank" rel="noopener noreferrer" aria-label="Source 12">12</a></sup> Not only is construction more expensive, but permitting and construction take substantially longer, which can add financial expenses. The impact of this financial burden is evident from the fact that the majority of San Francisco’s ADUs are built in its wealthiest neighborhoods.<sup><a href="https://www.sfchronicle.com/bayarea/article/San-Francisco-ADUs-are-being-built-mostly-in-the-16758730.php" target="_blank" rel="noopener noreferrer" aria-label="Source 13">13</a></sup></p></div></div>
+  </section>
+  <section id="factor-page-3" class="factor-panel" role="tabpanel" aria-labelledby="factor-tab-3" tabindex="0" hidden>
+    <h2 tabindex="-1">Process Timelines</h2><div class="factor-layout"><div id="housing-timeline-chart-container"></div><div class="factor-copy"><p>
       Longer permitting and construction timelines are also reflective
       of the more hostile regulatory environment in San Francisco.
-      A 2020 state law required cities to respond to ADU permit
-      applications within 60 days. However, a loophole in the law for
+      A 2020 state law was passed to required cities to respond to ADU permit
+      applications within 60 days to speed up development. However, a loophole in the law for
       cities with prior ADU programs meant that San Francisco did not
       have to follow this requirement for ADUs built in multifamily
       buildings, the most feasible ADU type in San Francisco.<sup class="citation"><a
@@ -329,11 +571,25 @@
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Source 13: San Francisco ADU development and permitting"
-      >13</a></sup>
-    </p>
+      >13</a></sup> This carve-out has enabled the city to have substantially longer application and permitting processes than Los Angeles. The graph to the right shows how regulatory processes in San Francisco leads the average ADU to take more than double the ammount of time from application to completetion as in Los Angeles. These long convoluted review processes along with <span
+  class="permit-appeal-term"
+  tabindex="0"
+  aria-describedby="permit-appeal-definition"
+>
+  the city's permit appeal process<span
+    id="permit-appeal-definition"
+    class="permit-appeal-tooltip"
+    role="tooltip"
+  >San Francisco allows residents to appeal any issued permit for a new unit including ADUs.</span>
+</span> make building risky enough to drive many developers away.<sup class="citation"><a href="https://www.sfchronicle.com/realestate/article/sf-permit-tracking-data-20349788.php" target="_blank" rel="noopener noreferrer" aria-label="Source 14: San Francisco permit tracking and delays">14</a></sup></p></div></div>
+  </section>
   </div>
-    </section>
-    <div id="housing-timeline-chart-container"></div>
+  <div class="factor-navigation" role="tablist" aria-label="Explore the three factors">
+    <button type="button" id="factor-tab-1" role="tab" aria-controls="factor-page-1" aria-selected="false" tabindex="0" aria-label="1: Density">1</button>
+    <button type="button" id="factor-tab-2" role="tab" aria-controls="factor-page-2" aria-selected="false" tabindex="-1" aria-label="2: Construction Costs">2</button>
+    <button type="button" id="factor-tab-3" role="tab" aria-controls="factor-page-3" aria-selected="false" tabindex="-1" aria-label="3: Process Timelines">3</button>
+  </div>
+</section>
     <section class="story-text">
       <div class="column-body">
         <p>
@@ -366,14 +622,156 @@
       </div>
     </section>
     <div id="rhna-chart-container"></div>
+
+<section id="works-cited" class="works-cited" aria-labelledby="works-cited-title">
+  <div class="works-cited-inner">
+    <h1 id="works-cited-title">Works Cited</h1>
+    <ul class="apa-references" role="list">
+<li id="works-cited-source-1"><span class="source-number" aria-label="Source 1">1</span><div class="apa-reference">Zillow. (n.d.). <em>California housing market</em>. Retrieved December 6, 2026, from <a href="https://www.zillow.com/home-values/9/ca/" target="_blank" rel="noopener noreferrer">https://www.zillow.com/home-values/9/ca/</a></div></li>
+<li id="works-cited-source-2"><span class="source-number" aria-label="Source 2">2</span><div class="apa-reference">Henderson, T.. (2024, September 12). Rent is eating up a greater share of tenants’ income in almost every state. <em>Stateline</em>. <a href="https://stateline.org/2024/09/12/rent-is-eating-up-a-greater-share-of-tenants-income-in-almost-every-state/" target="_blank" rel="noopener noreferrer">https://stateline.org/2024/09/12/rent-is-eating-up-a-greater-share-of-tenants-income-in-almost-every-state/</a></div></li>
+<li id="works-cited-source-3"><span class="source-number" aria-label="Source 3">3</span><div class="apa-reference">Spevak, E., &amp; Stanton, M.. (2019). <em>The ABCs of ADUs: A guide to accessory dwelling units and how they expand housing options for people of all ages</em>. AARP. <a href="https://www.hcd.ca.gov/policy-research/docs/adu-guide-web-singles.pdf" target="_blank" rel="noopener noreferrer">https://www.hcd.ca.gov/policy-research/docs/adu-guide-web-singles.pdf</a></div></li>
+<li id="works-cited-source-4"><span class="source-number" aria-label="Source 4">4</span><div class="apa-reference">Los Angeles City Planning. (2018, May). <em>Accessory dwelling unit ordinance: Background &amp; frequently asked questions</em>. <a href="https://planning.lacity.gov/ordinances/docs/ADU/faq.pdf" target="_blank" rel="noopener noreferrer">https://planning.lacity.gov/ordinances/docs/ADU/faq.pdf</a></div></li>
+<li id="works-cited-source-5"><span class="source-number" aria-label="Source 5">5</span><div class="apa-reference">CalMatters. (n.d.). [Legislative bill record b-8241]. Digital Democracy. <a href="https://calmatters.digitaldemocracy.org/bills/b-8241" target="_blank" rel="noopener noreferrer">https://calmatters.digitaldemocracy.org/bills/b-8241</a></div></li>
+<li id="works-cited-source-6"><span class="source-number" aria-label="Source 6">6</span><div class="apa-reference">Los Angeles City Planning. (2024, July 26). <em>How will the Citywide Housing Incentive Program impact single-family zones?</em> <a href="https://planning.lacity.gov/plans-policies/community-plan-update/housing-element-rezoning-program-news/how-will-citywide" target="_blank" rel="noopener noreferrer">https://planning.lacity.gov/plans-policies/community-plan-update/housing-element-rezoning-program-news/how-will-citywide</a></div></li>
+<li id="works-cited-source-7"><span class="source-number" aria-label="Source 7">7</span><div class="apa-reference">Devulapalli, S.. (2023, January 9). This map shows the parts of S.F. zoned for single-family homes. <em>San Francisco Chronicle</em>. <a href="https://www.sfchronicle.com/sf/article/sf-map-single-family-homes-17699820.php" target="_blank" rel="noopener noreferrer">https://www.sfchronicle.com/sf/article/sf-map-single-family-homes-17699820.php</a></div></li>
+<li id="works-cited-source-8"><span class="source-number" aria-label="Source 8">8</span><div class="apa-reference">California Department of Housing and Community Development. (n.d.). <em>Housing element annual progress report (APR) data by jurisdiction and year: APR Table A2</em> [Data set]. California Open Data. Retrieved December 6, 2026, from <a href="https://data.ca.gov/@california-department-of-housing-and-community-development/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year/r/fe505d9b-8c36-42ba-ba30-08bc4f34e022" target="_blank" rel="noopener noreferrer">https://data.ca.gov/@california-department-of-housing-and-community-development/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year/r/fe505d9b-8c36-42ba-ba30-08bc4f34e022</a></div></li>
+<li id="works-cited-source-9"><span class="source-number" aria-label="Source 9">9</span><div class="apa-reference">Garcia, D.. (2017, December). <em>ADU update: Early lessons and impacts of California’s state and local policy changes</em>. Terner Center for Housing Innovation, University of California, Berkeley. <a href="https://ternercenter.berkeley.edu/wp-content/uploads/pdfs/ADU_Update_Brief_December_2017_.pdf" target="_blank" rel="noopener noreferrer">https://ternercenter.berkeley.edu/wp-content/uploads/pdfs/ADU_Update_Brief_December_2017_.pdf</a></div></li>
+<li id="works-cited-source-10"><span class="source-number" aria-label="Source 10">10</span><div class="apa-reference">Sumida, N.. (2021, November 29). San Francisco may be small, but it’s among America’s most densely populated cities. <em>San Francisco Chronicle</em>. <a href="https://www.sfchronicle.com/sf/article/San-Francisco-may-be-small-but-it-s-among-16650575.php" target="_blank" rel="noopener noreferrer">https://www.sfchronicle.com/sf/article/San-Francisco-may-be-small-but-it-s-among-16650575.php</a></div></li>
+<li id="works-cited-source-11"><span class="source-number" aria-label="Source 11">11</span><div class="apa-reference">San Francisco Planning Department. (2017, January 17). <em>Housing for families with children</em>. <a href="https://default.sfplanning.org/plans-and-programs/planning-for-the-city/family-friendly-city/Housing_for_Families_with_Children_Report-011717.pdf" target="_blank" rel="noopener noreferrer">https://default.sfplanning.org/plans-and-programs/planning-for-the-city/family-friendly-city/Housing_for_Families_with_Children_Report-011717.pdf</a></div></li>
+<li id="works-cited-source-12"><span class="source-number" aria-label="Source 12">12</span><div class="apa-reference">OpenScope Studio. (2018, December). <em>SF-ADU: A guide for homeowners, designers, and contractors considering adding an accessory dwelling unit to an existing residence in San Francisco</em>. San Francisco Planning Department. <a href="https://default.sfplanning.org/publications_reports/ADU_Handbook.pdf" target="_blank" rel="noopener noreferrer">https://default.sfplanning.org/publications_reports/ADU_Handbook.pdf</a></div></li>
+<li id="works-cited-source-13"><span class="source-number" aria-label="Source 13">13</span><div class="apa-reference">ADU Zoning Hub. (n.d.). <em>How much does an ADU cost in California? (2026)</em>. Retrieved December 6, 2026, from <a href="https://www.aduzoning.org/adu-cost/california/" target="_blank" rel="noopener noreferrer">https://www.aduzoning.org/adu-cost/california/</a></div></li>
+<li id="works-cited-source-14"><span class="source-number" aria-label="Source 14">14</span><div class="apa-reference">Neilson, S.. (2022, January 12). San Francisco ADUs are being built mostly in the richest parts of the city. <em>San Francisco Chronicle</em>. <a href="https://www.sfchronicle.com/bayarea/article/San-Francisco-ADUs-are-being-built-mostly-in-the-16758730.php" target="_blank" rel="noopener noreferrer">https://www.sfchronicle.com/bayarea/article/San-Francisco-ADUs-are-being-built-mostly-in-the-16758730.php</a></div></li>
+<li id="works-cited-source-15"><span class="source-number" aria-label="Source 15">15</span><div class="apa-reference">Echeverria, D.. (2025, May 30). New S.F. data is most detailed yet on how long it takes to move through city’s notorious permit process. <em>San Francisco Chronicle</em>. <a href="https://www.sfchronicle.com/realestate/article/sf-permit-tracking-data-20349788.php" target="_blank" rel="noopener noreferrer">https://www.sfchronicle.com/realestate/article/sf-permit-tracking-data-20349788.php</a></div></li>
+<li id="works-cited-source-16"><span class="source-number" aria-label="Source 16">16</span><div class="apa-reference">Roy, J.. (2025, March 31). PG&amp;E is delaying ADU construction in California, builders and homeowners say. <em>San Francisco Chronicle</em>. <a href="https://www.sfchronicle.com/personal-finance/article/california-adu-pge-delays-20220394.php" target="_blank" rel="noopener noreferrer">https://www.sfchronicle.com/personal-finance/article/california-adu-pge-delays-20220394.php</a></div></li>
+<li id="works-cited-source-17"><span class="source-number" aria-label="Source 17">17</span><div class="apa-reference">Bay Legal, PC. (2026, November 13). <em>California ADU permit timelines in 2026: SB 543 and what cities must now do</em>. <a href="https://baylegal.com/california-adu-permit-timelines-in-2026-sb-543-and-what-cities-must-now-do/" target="_blank" rel="noopener noreferrer">https://baylegal.com/california-adu-permit-timelines-in-2026-sb-543-and-what-cities-must-now-do/</a></div></li>
+<li id="works-cited-source-18"><span class="source-number" aria-label="Source 18">18</span><div class="apa-reference">Office of the Mayor, City and County of San Francisco. (2026, November 18). <em>Mayor Lurie unveils Department of Planning and Building to build housing, issue permits faster</em>. <a href="https://www.sf.gov/news-mayor-lurie-unveils-department-of-planning-and-building-to-build-housing-issue-permits-faster" target="_blank" rel="noopener noreferrer">https://www.sf.gov/news-mayor-lurie-unveils-department-of-planning-and-building-to-build-housing-issue-permits-faster</a></div></li>
+<li id="works-cited-source-19"><span class="source-number" aria-label="Source 19">19</span><div class="apa-reference">SPUR. (2026, June 8). <em>Streamlining San Francisco’s permitting process: Q&amp;A with Annie Fryman</em>. <a href="https://www.spur.org/news/2026-06-08/streamlining-san-franciscos-permitting-process-qa-annie-fryman" target="_blank" rel="noopener noreferrer">https://www.spur.org/news/2026-06-08/streamlining-san-franciscos-permitting-process-qa-annie-fryman</a></div></li>
+<li id="works-cited-source-20"><span class="source-number" aria-label="Source 20">20</span><div class="apa-reference">U.S. Census Bureau. (n.d.-a). <em>QuickFacts: Los Angeles city, California</em>. Retrieved December 6, 2026, from <a href="https://www.census.gov/quickfacts/fact/table/losangelescitycalifornia/POP060220" target="_blank" rel="noopener noreferrer">https://www.census.gov/quickfacts/fact/table/losangelescitycalifornia/POP060220</a></div></li>
+<li id="works-cited-source-21"><span class="source-number" aria-label="Source 21">21</span><div class="apa-reference">U.S. Census Bureau. (n.d.-b). <em>QuickFacts: San Francisco city, California</em>. Retrieved December 6, 2026, from <a href="https://www.census.gov/quickfacts/fact/table/sanfranciscocitycalifornia/POP060220" target="_blank" rel="noopener noreferrer">https://www.census.gov/quickfacts/fact/table/sanfranciscocitycalifornia/POP060220</a></div></li>
+<li id="works-cited-source-22"><span class="source-number" aria-label="Source 22">22</span><div class="apa-reference">Southern California Association of Governments. (n.d.). <em>Regional housing needs assessment</em>. Retrieved December 6, 2026, from <a href="https://scag.ca.gov/rhna" target="_blank" rel="noopener noreferrer">https://scag.ca.gov/rhna</a></div></li>
+<li id="works-cited-source-23"><span class="source-number" aria-label="Source 23">23</span><div class="apa-reference">San Francisco Planning Department. (n.d.). <em>Housing element update 2022</em>. <a href="https://sfplanning.org/project/housing-element-update-2022" target="_blank" rel="noopener noreferrer">https://sfplanning.org/project/housing-element-update-2022</a></div></li>
+    </ul>
+    <a id="back-to-top" class="back-to-top" href="#article-top">Back to the top ↑</a>
+  </div>
+</section>
     </main>
+<script>
+(() => {
+  const sources = [{"id": "1", "author": "Zillow", "apaAuthor": "Zillow", "date": "n.d.", "title": "California housing market", "url": "https://www.zillow.com/home-values/9/ca/", "publisher": "", "kind": "web", "retrieved": true, "aliases": [], "number": 1}, {"id": "2", "author": "Tim Henderson", "apaAuthor": "Henderson, T.", "date": "2024, September 12", "title": "Rent is eating up a greater share of tenants’ income in almost every state", "url": "https://stateline.org/2024/09/12/rent-is-eating-up-a-greater-share-of-tenants-income-in-almost-every-state/", "publisher": "Stateline", "kind": "news", "retrieved": false, "aliases": [], "number": 2}, {"id": "3", "author": "Eli Spevak & Melissa Stanton", "apaAuthor": "Spevak, E., & Stanton, M.", "date": "2019", "title": "The ABCs of ADUs: A guide to accessory dwelling units and how they expand housing options for people of all ages", "url": "https://www.hcd.ca.gov/policy-research/docs/adu-guide-web-singles.pdf", "publisher": "AARP", "kind": "web", "retrieved": false, "aliases": [], "number": 3}, {"id": "4", "author": "Los Angeles City Planning", "apaAuthor": "Los Angeles City Planning", "date": "2018, May", "title": "Accessory dwelling unit ordinance: Background & frequently asked questions", "url": "https://planning.lacity.gov/ordinances/docs/ADU/faq.pdf", "publisher": "", "kind": "web", "retrieved": false, "aliases": ["https://planning.lacity.org/ordinances/docs/ADU/faq.pdf"], "number": 4}, {"id": "5", "author": "CalMatters", "apaAuthor": "CalMatters", "date": "n.d.", "title": "Legislative bill record b-8241", "url": "https://calmatters.digitaldemocracy.org/bills/b-8241", "publisher": "Digital Democracy", "kind": "record", "retrieved": false, "aliases": [], "number": 5}, {"id": "6", "author": "Los Angeles City Planning", "apaAuthor": "Los Angeles City Planning", "date": "2024, July 26", "title": "How will the Citywide Housing Incentive Program impact single-family zones?", "url": "https://planning.lacity.gov/plans-policies/community-plan-update/housing-element-rezoning-program-news/how-will-citywide", "publisher": "", "kind": "web", "retrieved": false, "aliases": [], "number": 6}, {"id": "7", "author": "Sriharsha Devulapalli", "apaAuthor": "Devulapalli, S.", "date": "2023, January 9", "title": "This map shows the parts of S.F. zoned for single-family homes", "url": "https://www.sfchronicle.com/sf/article/sf-map-single-family-homes-17699820.php", "publisher": "San Francisco Chronicle", "kind": "news", "retrieved": false, "aliases": [], "number": 7}, {"id": "8", "author": "California Department of Housing and Community Development", "apaAuthor": "California Department of Housing and Community Development", "date": "n.d.", "title": "Housing element annual progress report (APR) data by jurisdiction and year: APR Table A2", "url": "https://data.ca.gov/@california-department-of-housing-and-community-development/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year/r/fe505d9b-8c36-42ba-ba30-08bc4f34e022", "publisher": "California Open Data", "kind": "dataset", "retrieved": true, "aliases": ["https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year", "https://data.ca.gov/@california-department-of-housing-and-community-development/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year"], "number": 8}, {"id": "9", "author": "David Garcia", "apaAuthor": "Garcia, D.", "date": "2017, December", "title": "ADU update: Early lessons and impacts of California’s state and local policy changes", "url": "https://ternercenter.berkeley.edu/wp-content/uploads/pdfs/ADU_Update_Brief_December_2017_.pdf", "publisher": "Terner Center for Housing Innovation, University of California, Berkeley", "kind": "web", "retrieved": false, "aliases": [], "number": 9}, {"id": "density-news", "author": "Nami Sumida", "apaAuthor": "Sumida, N.", "date": "2021, November 29", "title": "San Francisco may be small, but it’s among America’s most densely populated cities", "url": "https://www.sfchronicle.com/sf/article/San-Francisco-may-be-small-but-it-s-among-16650575.php", "publisher": "San Francisco Chronicle", "kind": "news", "retrieved": false, "aliases": [], "number": 10}, {"id": "10", "author": "San Francisco Planning Department", "apaAuthor": "San Francisco Planning Department", "date": "2017, January 17", "title": "Housing for families with children", "url": "https://default.sfplanning.org/plans-and-programs/planning-for-the-city/family-friendly-city/Housing_for_Families_with_Children_Report-011717.pdf", "publisher": "", "kind": "web", "retrieved": false, "aliases": [], "number": 11}, {"id": "11", "author": "OpenScope Studio", "apaAuthor": "OpenScope Studio", "date": "2018, December", "title": "SF-ADU: A guide for homeowners, designers, and contractors considering adding an accessory dwelling unit to an existing residence in San Francisco", "url": "https://default.sfplanning.org/publications_reports/ADU_Handbook.pdf", "publisher": "San Francisco Planning Department", "kind": "web", "retrieved": false, "aliases": [], "number": 12}, {"id": "12", "author": "ADU Zoning Hub", "apaAuthor": "ADU Zoning Hub", "date": "n.d.", "title": "How much does an ADU cost in California? (2026)", "url": "https://www.aduzoning.org/adu-cost/california/", "publisher": "", "kind": "web", "retrieved": true, "aliases": [], "number": 13}, {"id": "13", "author": "Susie Neilson", "apaAuthor": "Neilson, S.", "date": "2022, January 12", "title": "San Francisco ADUs are being built mostly in the richest parts of the city", "url": "https://www.sfchronicle.com/bayarea/article/San-Francisco-ADUs-are-being-built-mostly-in-the-16758730.php", "publisher": "San Francisco Chronicle", "kind": "news", "retrieved": false, "aliases": [], "number": 14}, {"id": "14", "author": "Danielle Echeverria", "apaAuthor": "Echeverria, D.", "date": "2025, May 30", "title": "New S.F. data is most detailed yet on how long it takes to move through city’s notorious permit process", "url": "https://www.sfchronicle.com/realestate/article/sf-permit-tracking-data-20349788.php", "publisher": "San Francisco Chronicle", "kind": "news", "retrieved": false, "aliases": [], "number": 15}, {"id": "15", "author": "Jessica Roy", "apaAuthor": "Roy, J.", "date": "2025, March 31", "title": "PG&E is delaying ADU construction in California, builders and homeowners say", "url": "https://www.sfchronicle.com/personal-finance/article/california-adu-pge-delays-20220394.php", "publisher": "San Francisco Chronicle", "kind": "news", "retrieved": false, "aliases": [], "number": 16}, {"id": "16", "author": "Bay Legal, PC", "apaAuthor": "Bay Legal, PC", "date": "2026, November 13", "title": "California ADU permit timelines in 2026: SB 543 and what cities must now do", "url": "https://baylegal.com/california-adu-permit-timelines-in-2026-sb-543-and-what-cities-must-now-do/", "publisher": "", "kind": "web", "retrieved": false, "aliases": [], "number": 17}, {"id": "17", "author": "Office of the Mayor, City and County of San Francisco", "apaAuthor": "Office of the Mayor, City and County of San Francisco", "date": "2026, November 18", "title": "Mayor Lurie unveils Department of Planning and Building to build housing, issue permits faster", "url": "https://www.sf.gov/news-mayor-lurie-unveils-department-of-planning-and-building-to-build-housing-issue-permits-faster", "publisher": "", "kind": "web", "retrieved": false, "aliases": [], "number": 18}, {"id": "18", "author": "SPUR", "apaAuthor": "SPUR", "date": "2026, June 8", "title": "Streamlining San Francisco’s permitting process: Q&A with Annie Fryman", "url": "https://www.spur.org/news/2026-06-08/streamlining-san-franciscos-permitting-process-qa-annie-fryman", "publisher": "", "kind": "web", "retrieved": false, "aliases": [], "number": 19}, {"id": "census-la", "author": "U.S. Census Bureau", "apaAuthor": "U.S. Census Bureau", "date": "n.d.", "title": "QuickFacts: Los Angeles city, California", "url": "https://www.census.gov/quickfacts/fact/table/losangelescitycalifornia/POP060220", "publisher": "", "kind": "web", "retrieved": true, "aliases": [], "number": 20, "apaDate": "n.d.-a"}, {"id": "census-sf", "author": "U.S. Census Bureau", "apaAuthor": "U.S. Census Bureau", "date": "n.d.", "title": "QuickFacts: San Francisco city, California", "url": "https://www.census.gov/quickfacts/fact/table/sanfranciscocitycalifornia/POP060220", "publisher": "", "kind": "web", "retrieved": true, "aliases": [], "number": 21, "apaDate": "n.d.-b"}, {"id": "scag", "author": "Southern California Association of Governments", "apaAuthor": "Southern California Association of Governments", "date": "n.d.", "title": "Regional housing needs assessment", "url": "https://scag.ca.gov/rhna", "publisher": "", "kind": "web", "retrieved": true, "aliases": [], "number": 22}, {"id": "sf-rhna", "author": "San Francisco Planning Department", "apaAuthor": "San Francisco Planning Department", "date": "n.d.", "title": "Housing element update 2022", "url": "https://sfplanning.org/project/housing-element-update-2022", "publisher": "", "kind": "web", "retrieved": false, "aliases": [], "number": 23}];
+  const normalize = href => {
+    try { const url = new URL(href, location.href); return url.origin.toLowerCase() + url.pathname.replace(/\/+$/, ''); }
+    catch { return ''; }
+  };
+  const byUrl = new Map();
+  for (const source of sources) for (const url of [source.url, ...source.aliases]) byUrl.set(normalize(url), source);
+  const popup = document.createElement('div');
+  popup.id = 'citation-source-preview'; popup.className = 'citation-source-preview';
+  popup.setAttribute('role', 'tooltip'); popup.hidden = true;
+  document.body.append(popup);
+  let activeLink = null;
+  function sourceFor(link) { return byUrl.get(normalize(link?.href)); }
+  function enhance(root) {
+    const links = [...(root.matches?.('a[href]') ? [root] : []), ...(root.querySelectorAll?.('a[href]') || [])];
+    for (const link of links) {
+      const source = sourceFor(link); if (!source) continue;
+      if (link.dataset.articleCitation === String(source.number)) continue;
+      link.dataset.articleCitation = source.number;
+      link.removeAttribute('title');
+      if (/^\d+$/.test(link.textContent.trim()) && link.closest('sup')) link.textContent = source.number;
+      if (link.closest('sup')) link.setAttribute('aria-label', `Source ${source.number}: ${source.title}, ${source.author}`);
+    }
+  }
+  function hide() {
+    if (activeLink) {
+      const ids = (activeLink.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== popup.id);
+      if (ids.length) activeLink.setAttribute('aria-describedby', ids.join(' ')); else activeLink.removeAttribute('aria-describedby');
+    }
+    activeLink = null; popup.hidden = true;
+  }
+  function show(link) {
+    const source = sourceFor(link); if (!source) return;
+    hide(); activeLink = link; link.removeAttribute('title');
+    const label = document.createElement('span'); label.className = 'citation-preview-label'; label.textContent = `Source ${source.number}`;
+    const title = document.createElement('strong'); title.textContent = source.title;
+    const details = [label, title];
+    const hasDetail = value => value && !/^(n\.d\.(?:-[a-z])?|unknown|no (?:data|date|author)(?: listed)?|no publication date listed)$/i.test(String(value).trim());
+    if (hasDetail(source.author)) {
+      const author = document.createElement('span'); author.className = 'citation-preview-author'; author.textContent = source.author;
+      details.push(author);
+    }
+    if (hasDetail(source.date)) {
+      const date = document.createElement('span'); date.className = 'citation-preview-date'; date.textContent = source.date;
+      details.push(date);
+    }
+    popup.replaceChildren(...details); popup.hidden = false;
+    const ids = new Set((link.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean)); ids.add(popup.id); link.setAttribute('aria-describedby', [...ids].join(' '));
+    const anchor = link.getBoundingClientRect(), box = popup.getBoundingClientRect();
+    const left = Math.max(12, Math.min(innerWidth - box.width - 12, anchor.left + anchor.width / 2 - box.width / 2));
+    const top = anchor.top >= box.height + 20 ? anchor.top - box.height - 12 : Math.min(innerHeight - box.height - 12, anchor.bottom + 12);
+    popup.style.left = `${left}px`; popup.style.top = `${Math.max(12, top)}px`;
+  }
+  document.addEventListener('pointerover', event => {
+    const link = event.target.closest?.('main a[href]'); if (link && link !== activeLink) show(link);
+  });
+  document.addEventListener('pointerout', event => {
+    if (activeLink && event.target.closest?.('a') === activeLink && !activeLink.contains(event.relatedTarget)) hide();
+  });
+  document.addEventListener('focusin', event => { const link = event.target.closest?.('main a[href]'); if (link) show(link); });
+  document.addEventListener('focusout', event => { if (event.target === activeLink) hide(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, {passive:true, capture:true});
+  window.addEventListener('resize', hide, {passive:true});
+  const main = document.querySelector('main'); enhance(main);
+  new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) if (node.nodeType === 1) enhance(node);
+  }).observe(main, {childList:true, subtree:true});
+  document.querySelector('#back-to-top').addEventListener('click', event => {
+    event.preventDefault(); hide(); window.scrollTo({top:0, left:0, behavior:'instant'});
+    document.querySelector('#article-top').focus({preventScroll:true});
+  });
+  function configureEnding(container) {
+    const section = container.querySelector('[aria-label="Housing permits toward RHNA benchmarks: scrolling introduction"]');
+    const card = section?.querySelector('[data-rhna-interpretation]');
+    if (!section || !card || section.dataset.articleEndingManaged) return;
+    section.dataset.articleEndingManaged = 'true';
+    section.style.height = '450vh';
+    const sticky = section.firstElementChild;
+    const chart = sticky.firstElementChild;
+    let held = false, frame = null;
+    function syncAccessibility() {
+      if (!held) return;
+      if (card.getAttribute('aria-hidden') !== 'false') card.setAttribute('aria-hidden', 'false');
+      if (!chart.inert) chart.inert = true;
+    }
+    function update() {
+      frame = null;
+      if (!section.isConnected) return;
+      const progress = -section.getBoundingClientRect().top / Math.max(1, innerHeight);
+      held = progress >= 2.75;
+      section.classList.toggle('article-ending-held', held);
+      syncAccessibility();
+    }
+    function schedule() { if (frame === null) frame = requestAnimationFrame(update); }
+    // Observable also updates these attributes as its original narration scrolls.
+    // Preserve the last card's accessibility state while it covers the chart.
+    const observer = new MutationObserver(syncAccessibility);
+    observer.observe(card, {attributes:true, attributeFilter:['aria-hidden']});
+    observer.observe(chart, {attributes:true, attributeFilter:['inert']});
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule, {passive:true});
+    update();
+  }
+  window.articleCitations = {enhance, configureEnding, sources};
+})();
+
+</script>
     <script type="module">
   try {
 
 
     const [{Runtime}, {default: define}] = await Promise.all([
         import("https://cdn.jsdelivr.net/npm/@observablehq/runtime@5/+esm"),
-        import("https://api.observablehq.com/d/faf88c3aacde9fbe.js?v=3")
+        import("https://api.observablehq.com/d/faf88c3aacde9fbe.js?v=3&article=citations-20261206")
       ]);
 
     const runtime = new Runtime();
@@ -399,6 +797,8 @@
         fulfilled(element) {
           try {
             target.replaceChildren(element);
+            window.articleCitations.enhance(target);
+            window.articleCitations.configureEnding(target);
             window.dispatchEvent(new Event("resize"));
             window.pageLoading.rendered(name, target);
           } catch (error) {
@@ -466,6 +866,202 @@
   } catch (error) {
     window.pageLoading.fail(error);
   }
+</script>
+<script>
+
+(() => {
+  const section = document.querySelector("#adu-factors");
+  const viewport = section.querySelector(".factor-viewport");
+  const intro = section.querySelector(".factors-intro");
+  const buttons = [...section.querySelectorAll('[role="tab"]')];
+  const panels = [...section.querySelectorAll('[role="tabpanel"]')];
+  let activeIndex = -1;
+  let moving = false;
+  let queued = null;
+  let measurementFrame = null;
+
+  const originalPlotGeometry = new WeakMap();
+  function fitWidePlots() {
+    for (const svg of section.querySelectorAll(".factor-chart > svg")) {
+      if (!svg.clientWidth || !svg.clientHeight) continue;
+      if (!originalPlotGeometry.has(svg)) {
+        originalPlotGeometry.set(svg, [...svg.querySelectorAll("[x],[x1],[x2],[cx],[width]")].map(node => ({
+          node, values:["x","x1","x2","cx","width"].filter(name => node.hasAttribute(name))
+            .map(name => [name,Number(node.getAttribute(name))])
+        })));
+      }
+      // Redraw horizontal geometry instead of stretching the text or leaving
+      // a narrow plot centered inside the newly widened chart area.
+      const width = Math.max(620, 320 * svg.clientWidth / svg.clientHeight);
+      svg.setAttribute("viewBox", `0 0 ${width} 320`);
+      const scale = (width - 80) / 540;
+      for (const {node, values} of originalPlotGeometry.get(svg)) {
+        for (const [name,value] of values) {
+          node.setAttribute(name, name === "width" ? value * scale : 40 + (value - 30) * scale);
+        }
+      }
+    }
+  }
+
+  function measurePages() {
+    if (moving || !viewport.isConnected || !viewport.clientWidth) return;
+    // Always measure from the original aspect ratio, avoiding feedback from
+    // the wider viewBox used only for the displayed plots.
+    section.querySelectorAll(".factor-chart > svg").forEach(svg => svg.setAttribute("viewBox", "0 0 620 320"));
+    const desktop = matchMedia("(min-width:901px)").matches;
+    let largest = 0;
+    // Keep the common height based on the original largest layout.
+    for (const panel of panels) {
+      const savedStyle = panel.getAttribute("style");
+      const wasHidden = panel.hidden;
+      panel.hidden = false;
+      panel.setAttribute("data-measuring", "");
+      Object.assign(panel.style, {
+        position:"absolute", top:"0", left:"0", width:"100%",
+        visibility:"hidden", pointerEvents:"none"
+      });
+      panel.style.removeProperty("--factor-copy-width");
+      largest = Math.max(largest, panel.getBoundingClientRect().height, panel.scrollHeight);
+      panel.hidden = wasHidden;
+      panel.removeAttribute("data-measuring");
+      if (savedStyle === null) panel.removeAttribute("style");
+      else panel.setAttribute("style", savedStyle);
+    }
+    section.style.setProperty("--factor-page-height", `${Math.ceil(largest)}px`);
+    // Find the narrowest column that lets each page's actual text fit the
+    // full available height, without shrinking its font or stretching lines.
+    for (const panel of panels) {
+      const savedStyle = panel.getAttribute("style");
+      const wasHidden = panel.hidden;
+      panel.hidden = false;
+      Object.assign(panel.style, {
+        position:"absolute", top:"0", left:"0", width:"100%",
+        visibility:"hidden", pointerEvents:"none"
+      });
+      const layout = panel.querySelector(".factor-layout");
+      const copy = panel.querySelector(".factor-copy");
+      const gap = parseFloat(getComputedStyle(layout).columnGap) || 0;
+      const usableWidth = layout.clientWidth - gap;
+      let low = Math.max(240, usableWidth * .20);
+      let high = usableWidth * .44;
+      function fits(width) {
+        panel.style.setProperty("--factor-copy-width", `${width}px`);
+        const paragraphs = [...copy.children];
+        const contentHeight = paragraphs.length
+          ? paragraphs.at(-1).getBoundingClientRect().bottom - paragraphs[0].getBoundingClientRect().top : 0;
+        return contentHeight <= layout.getBoundingClientRect().height + .5;
+      }
+      let fitted = high;
+      if (desktop) {
+        if (fits(low)) fitted = low;
+        else {
+          for (let i = 0; i < 12; i++) {
+            const mid = (low + high) / 2;
+            if (fits(mid)) high = mid;
+            else low = mid;
+          }
+          // A little room avoids a final word wrapping at fractional pixels.
+          fitted = Math.ceil(high) + 2;
+        }
+      }
+      panel.hidden = wasHidden;
+      if (savedStyle === null) panel.removeAttribute("style");
+      else panel.setAttribute("style", savedStyle);
+      if (desktop) panel.style.setProperty("--factor-copy-width", `${fitted}px`);
+      else panel.style.removeProperty("--factor-copy-width");
+    }
+    fitWidePlots();
+  }
+  function scheduleMeasurement() {
+    if (measurementFrame !== null) return;
+    measurementFrame = requestAnimationFrame(() => {
+      measurementFrame = null;
+      measurePages();
+    });
+  }
+  let measuredWidth = 0;
+  new ResizeObserver(() => {
+    const width = viewport.clientWidth;
+    if (width !== measuredWidth) { measuredWidth = width; scheduleMeasurement(); }
+  }).observe(viewport);
+  new MutationObserver(scheduleMeasurement).observe(
+    section.querySelector("#housing-timeline-chart-container"),
+    {childList:true,subtree:true,characterData:true}
+  );
+  window.addEventListener("resize", scheduleMeasurement, {passive:true});
+  if (document.fonts) document.fonts.ready.then(scheduleMeasurement);
+  scheduleMeasurement();
+
+  // Keep the actual chart nodes mounted so their interactive state is retained.
+  async function activate(index, fromKeyboard = false) {
+    if (moving) { queued = {index, fromKeyboard}; return; }
+    if (index === activeIndex) return;
+    measurePages();
+    moving = true;
+    const old = activeIndex < 0 ? intro : panels[activeIndex];
+    const next = panels[index];
+    const direction = index > activeIndex ? 1 : -1;
+    const oldHeight = viewport.getBoundingClientRect().height;
+    viewport.style.height = `${oldHeight}px`;
+    // Both slides share the same clipped frame during the transition.
+    for (const slide of [old, next]) {
+      slide.style.position = "absolute";
+      slide.style.left = "0";
+      slide.style.right = "0";
+      slide.style.top = "0";
+      slide.style.width = "100%";
+    }
+    next.hidden = false;
+    next.inert = false;
+    old.inert = true;
+    old.setAttribute("aria-hidden", "true");
+    next.setAttribute("aria-hidden", "false");
+    activeIndex = index;
+    buttons.forEach((button, i) => {
+      button.setAttribute("aria-selected", String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    window.dispatchEvent(new Event("resize"));
+    const newHeight = next.getBoundingClientRect().height;
+    fitWidePlots();
+    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600;
+    const options = {duration, easing:"cubic-bezier(.4,0,.2,1)", fill:"both"};
+    const animations = [
+      old.animate([{transform:"translateX(0)"}, {transform:`translateX(${-direction * 100}%)`}], options),
+      next.animate([{transform:`translateX(${direction * 100}%)`}, {transform:"translateX(0)"}], options),
+      viewport.animate([{height:`${oldHeight}px`}, {height:`${newHeight}px`}], options)
+    ];
+    try { await Promise.all(animations.map(animation => animation.finished)); }
+    finally {
+      old.hidden = true;
+      for (const animation of animations) animation.cancel();
+      for (const slide of [old, next]) {
+        for (const property of ["position","left","right","top","width"]) slide.style.removeProperty(property);
+      }
+      viewport.style.removeProperty("height");
+      moving = false;
+      scheduleMeasurement();
+      window.dispatchEvent(new Event("resize"));
+      if (fromKeyboard) buttons[index].focus({preventScroll:true});
+      const request = queued;
+      queued = null;
+      if (request) activate(request.index, request.fromKeyboard);
+    }
+  }
+  buttons.forEach((button,index) => {
+    button.addEventListener("click", () => activate(index));
+    button.addEventListener("keydown", event => {
+      const offsets = {ArrowRight:1, ArrowLeft:-1};
+      let next;
+      if (event.key in offsets) next = (index + offsets[event.key] + buttons.length) % buttons.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = buttons.length - 1;
+      else return;
+      event.preventDefault(); activate(next, true);
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
