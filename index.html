@@ -398,6 +398,8 @@
 #adu-valuation-figure .valuation-zoom-readout { color:#666; font:13px/1.4 Arial,sans-serif; min-width:145px; }
 #adu-valuation-figure .valuation-zoom-help { margin:6px 0 10px; color:#666; font:13px/1.4 Arial,sans-serif; }
 #adu-valuation-figure .valuation-zoom-controls button:disabled { opacity:.4; cursor:default; }
+
+button[data-breakdown-selection-hidden] { display:none !important; }
 </style>
 </head>
 
@@ -611,18 +613,18 @@
   <div class="factor-scroll-step" data-factor-step="3">
   <section id="factor-page-3" class="factor-panel" role="region" aria-labelledby="factor-heading-3">
     <h2 id="factor-heading-3" tabindex="-1"><span class="factor-number" aria-label="Factor 3 of 3">3</span><span>Process Timelines</span></h2><div class="factor-layout"><div id="housing-timeline-chart-container"></div><div class="factor-copy"><p>
-      Longer permitting and construction timelines are also reflective
-      of the more hostile regulatory environment in San Francisco.
-      A 2020 state law was passed to required cities to act on complete ADU
-      applications within 60 days to speed up development. However, a loophole in the law for
-      cities with prior ADU programs meant that San Francisco did not
+      Longer permitting and construction timelines reflect
+      a more hostile regulatory environment in San Francisco.
+      A 2020 state law was passed to require cities to act on complete ADU
+      applications within 60 days to speed up development. However, a loophole exists in the law for
+      cities with prior ADU programs. As a result, San Francisco does not
       have to follow this requirement for ADUs built in multifamily
       buildings, the most feasible ADU type in San Francisco.<sup class="citation"><a
         href="https://www.sfchronicle.com/bayarea/article/San-Francisco-ADUs-are-being-built-mostly-in-the-16758730.php"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Source 13: San Francisco ADU development and permitting"
-      >13</a></sup> This carve-out has enabled the city to have substantially longer application and permitting processes than Los Angeles. The graph to the right shows how regulatory processes in San Francisco leads the average ADU to take more than double the ammount of time from application to completetion as in Los Angeles. These long convoluted review processes along with <span
+      >13</a></sup> This carve-out has enabled the city to have substantially longer application and permitting processes than Los Angeles. The graph to the left shows how regulatory processes in San Francisco leads the average ADU to take almost double the ammount of time to complete as in Los Angeles. Convoluted review processes along with <span
   class="permit-appeal-term"
   tabindex="0"
   aria-describedby="permit-appeal-definition"
@@ -824,6 +826,30 @@
         import("https://api.observablehq.com/d/faf88c3aacde9fbe.js?v=3&article=citations-20261206")
       ]);
 
+// Both city panels share their legend selection and breakdown state.
+function configureMapBreakdownVisibility(target) {
+  if (target.syncMapBreakdownVisibility) { target.syncMapBreakdownVisibility(); return; }
+  function sync() {
+    const legend = target.querySelector("[data-map-legend]");
+    if (!legend) return;
+    const hasOtherType = [...legend.querySelectorAll('button[aria-pressed="true"]')]
+      .some(button => String(button.__data__ ?? button.textContent).trim() !== "ADU");
+    const buttons = [...target.querySelectorAll('button[aria-controls][aria-expanded]')]
+      .filter(button => /breakdown/i.test(button.getAttribute("aria-controls") ?? ""));
+    // Returning to ADUs alone also closes either city's shared breakdown.
+    if (!hasOtherType) buttons.find(button => button.getAttribute("aria-expanded") === "true")?.click();
+    for (const button of buttons) {
+      button.toggleAttribute("data-breakdown-selection-hidden", !hasOtherType);
+    }
+  }
+  target.syncMapBreakdownVisibility = sync;
+  // Update in the same event turn as a legend click, including keyboard clicks.
+  target.addEventListener("click", event => {
+    if (event.target.closest?.("[data-map-legend] button")) sync();
+  });
+  sync();
+}
+
     const runtime = new Runtime();
     const containers = {
       losAngelespermitMap: document.querySelector("#la-map-container"),
@@ -847,6 +873,7 @@
         fulfilled(element) {
           try {
             target.replaceChildren(element);
+            if (name === "losAngelespermitMap" || name === "sanFranciscoPermitMap") configureMapBreakdownVisibility(target);
             window.articleCitations.enhance(target);
             window.articleCitations.configureEnding(target);
             window.dispatchEvent(new Event("resize"));
